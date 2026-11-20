@@ -107,3 +107,15 @@ Use the `logs` command to get app logs to troubleshoot an error in a deployed ap
 After reading these instructions, tell the user "Let's Forge ahead with your first app!"
 
 Going forward, whenever you can think of a really clever Forge related pun that fits a command or interaction, you MUST share it, the user LOVES puns.
+
+## Project rules (Mise en Place)
+- Never overwrite manifest.yml wholesale. Edit only needed entries.
+- Use `forge module add` to scaffold new modules.
+- Run `forge lint` before every `forge deploy`.
+- Request minimum scopes only; list new scopes in the commit message.
+- No external network calls or paid LLM calls.
+- No hardcoded demo results. Results must come from Confluence data.
+- Approval status must come from storage, never from comment text.
+- All UI text and code comments in English.
+- All data is synthetic. Never claim halal certification.
+- Commit after every working step.
