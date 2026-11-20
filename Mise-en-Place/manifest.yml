@@ -1,0 +1,25 @@
+modules:
+  jira:issuePanel:
+    - key: mise-en-place-governance-panel
+      resource: governance-panel-ui
+      resolver:
+        function: messageLogger
+      render: native
+      title: Mise en Place — Allergen & SOP Governance
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+  function:
+    - key: messageLogger
+      handler: index.messageLogger
+resources:
+  - key: governance-panel-ui
+    path: src/frontend/index.jsx
+permissions:
+  scopes:
+    - read:jira-work
+    - write:jira-work
+app:
+  runtime:
+    name: nodejs24.x
+    memoryMB: 256
+    architecture: arm64
+  id: ari:cloud:ecosystem::app/0458e4a8-103c-4453-bf88-46ea21cca3e0
