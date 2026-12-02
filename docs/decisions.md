@@ -17,3 +17,13 @@ All data in this project is synthetic. No halal certification is claimed.
 ## Open decisions
 
 - How judges get sample data: written guide plus sample-data/ files, or a Load sample data button. Decide before 2026-12-12.
+
+## Phase 3 decisions (2026-12-02)
+
+| Decision | Reason |
+|---|---|
+| Current ingredient missing from the matrix gives NEEDS REVIEW | Without it new allergens cannot be computed; never PASS on missing data |
+| Supplier status not starting with Verified gives NEEDS REVIEW | Safer than matching only the word Unknown |
+| Allergen cell "not yet reviewed" gives NEEDS REVIEW | Unreviewed data must not pass |
+| Pages are found by title inside the space, never by page ID | Page IDs differ on every site; judges install on their own site |
+| Parser reads Confluence storage format with plain code, no new dependency | Test fixture is real HTML copied from the live page |
