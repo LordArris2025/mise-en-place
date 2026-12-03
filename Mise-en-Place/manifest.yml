@@ -17,6 +17,8 @@ permissions:
   scopes:
     - read:jira-work
     - write:jira-work
+    - read:space:confluence
+    - read:page:confluence
 app:
   runtime:
     name: nodejs24.x

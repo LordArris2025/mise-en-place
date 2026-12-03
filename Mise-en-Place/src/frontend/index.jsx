@@ -12,7 +12,9 @@ import ForgeReconciler, {
   Text,
   useProductContext,
 } from '@forge/react';
-import { requestJira } from '@forge/bridge';
+import { requestJira, requestConfluence } from '@forge/bridge';
+import { loadMatrix } from '../allergen/loadMatrix.js';
+import { checkSwap } from '../allergen/checkSwap.js';
 
 const App = () => {
   // Dapatkan konteks isu semasa (contohnya MEP-1)
@@ -23,6 +25,30 @@ const App = () => {
   const [approvalStatus, setApprovalStatus] = useState('PENDING'); // PENDING | APPROVED | REJECTED
   const [submitting, setSubmitting] = useState(false);
   const [feedback, setFeedback] = useState('');
+  const [liveCheck, setLiveCheck] = useState('');
+  const [checking, setChecking] = useState(false);
+
+  // Phase 3 development check: reads the real Allergen Matrix from Confluence
+  // and runs checkSwap. The inputs are fixed on purpose; the result is not.
+  // Replaced in Phase 5 by the fields of the Menu Change request.
+  const runLiveCheck = async () => {
+    setChecking(true);
+    setLiveCheck('');
+    try {
+      const matrix = await loadMatrix(async (path) => {
+        const res = await requestConfluence(path, { headers: { Accept: 'application/json' } });
+        if (!res.ok) throw new Error(`Confluence request failed: HTTP ${res.status}`);
+        return res.json();
+      });
+      const r = checkSwap(matrix, 'Chicken Satay', 'Peanut satay sauce', 'Sesame glaze');
+      const source = r.sources[0] ? r.sources[0].title : 'unknown';
+      setLiveCheck(`${r.status}: ${r.message} (source: ${source}, ${matrix.rows.length} rows read)`);
+    } catch (err) {
+      setLiveCheck(`Live check failed: ${err.message}`);
+    } finally {
+      setChecking(false);
+    }
+  };
 
   // Ambil tajuk & komen terkini isu untuk semak jika kelulusan telah direkodkan
   useEffect(() => {
@@ -130,6 +156,13 @@ const App = () => {
           Sahkan kemas kini label alergen menu dan sanitasi peralatan sebelum menukar status ke Done.
         </Text>
       </SectionMessage>
+
+      <Inline space="space.100" alignBlock="center">
+        <Button onClick={runLiveCheck} isDisabled={checking}>
+          Dev: run live matrix check
+        </Button>
+        {liveCheck ? <Text>{liveCheck}</Text> : null}
+      </Inline>
 
       <ButtonGroup>
         <Button
