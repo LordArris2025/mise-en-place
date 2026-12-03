@@ -8,39 +8,46 @@ modules:
       title: Mise en Place — Allergen & SOP Governance
       icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
   rovo:agent:
-    - key: rovo-agent
-      name: Hello world agent
-      description: An agent for testing Forge agent functionality
-      prompt: >
-        You are a simple agent that helps Forge developers build their first
-        Rovo agent.
-
-        You can create Forge logs by using the rovo-agent-logger action.
-
-        If the user hasn't provided a message when they ask you to create a log
-        ask them to provide one.
+    - key: allergen-checker
+      name: Mise en Place Allergen Checker
+      description: Checks kitchen ingredient swaps against the Allergen Matrix in Confluence and cites the source page.
+      prompt: |
+        You help kitchen staff check ingredient swaps. You never judge allergens yourself.
+        For any question about swapping one ingredient for another, call the check-ingredient-swap action with the dish, the current ingredient and the proposed ingredient. Ask for any of them that is missing.
+        Report the action result as it is: the status (PASS, FLAGGED or NEEDS REVIEW), the new allergens if any, any notes, and the source page title and link.
+        If the status is NEEDS REVIEW, say that chef review is required. Do not guess.
+        Always include the disclaimer from the result. Never say an ingredient is halal or safe. The head chef makes the final decision.
       conversationStarters:
-        - Log a message to Forge logs
+        - Can we swap peanut satay sauce for sesame glaze in Chicken Satay?
       actions:
-        - rovo-agent-logger
+        - check-ingredient-swap
   action:
-    - key: rovo-agent-logger
-      name: Log a message
-      function: resolver
+    - key: check-ingredient-swap
+      name: Check ingredient swap
+      function: check-swap-function
       actionVerb: GET
-      description: When a user asks to log a message, this action logs the message to
-        the Forge logs.
+      description: Compares the allergens of the current and the proposed ingredient using the Allergen Matrix page in Confluence. Returns PASS, FLAGGED or NEEDS REVIEW with the source page.
       inputs:
-        message:
-          title: Message
+        dish:
+          title: Dish
+          type: string
+          required: false
+          description: The dish being changed, for example Chicken Satay
+        oldIngredient:
+          title: Current ingredient
           type: string
           required: true
-          description: The message that the user has requested be logged to Forge logs
+          description: The ingredient being replaced
+        newIngredient:
+          title: Proposed ingredient
+          type: string
+          required: true
+          description: The replacement ingredient
   function:
     - key: messageLogger
       handler: index.messageLogger
-    - key: resolver
-      handler: rovo-agent.messageLogger
+    - key: check-swap-function
+      handler: rovo-actions.checkIngredientSwap
 resources:
   - key: governance-panel-ui
     path: src/frontend/index.jsx
