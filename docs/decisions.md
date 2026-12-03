@@ -39,3 +39,18 @@ Verified on the dev site:
 Not verified:
 - Behaviour for a user without access to the KITCHEN space (the call is expected to run as the viewing user).
 - The judge install flow. The judge guide must list both product installs.
+
+## Phase 4: Rovo agent and action (4 Dec 2026)
+
+Verified on the dev site:
+- forge module add -t rovo:agent works on Forge CLI 15.1.0. The new agent appeared in the Rovo agent picker after forge deploy, with no install --upgrade (no scope change).
+- Asked "Can we swap peanut satay sauce for sesame glaze in Chicken Satay?", the agent returned FLAGGED, new allergen sesame, a link to the Allergen Matrix page and the disclaimer.
+- The allergen decision is plain code (loadMatrix + checkSwap). The agent only calls the action and relays its result.
+- The backend adapter reads Confluence with api.asApp().requestConfluence(assumeTrustedRoute(path)) using the existing granular scopes.
+- Forge module keys must be unique across all module types (forge lint: valid-module-required).
+- The agent is named "Mise en Place Allergen Checker". It makes no halal claim.
+
+Not verified:
+- The NEEDS REVIEW and "matrix could not be read" paths through Rovo (covered by unit tests only).
+- Agent behaviour when an input is missing, and use by other users.
+- Triggering the agent from the issue view automatically. For now the agent is opened from Ask Rovo with the issue as context.
