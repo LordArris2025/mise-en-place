@@ -27,3 +27,15 @@ All data in this project is synthetic. No halal certification is claimed.
 | Allergen cell "not yet reviewed" gives NEEDS REVIEW | Unreviewed data must not pass |
 | Pages are found by title inside the space, never by page ID | Page IDs differ on every site; judges install on their own site |
 | Parser reads Confluence storage format with plain code, no new dependency | Test fixture is real HTML copied from the live page |
+
+## Phase 3b: live Confluence read (4 Dec 2026)
+
+Verified on the dev site:
+- The Jira issue panel reads the Allergen Matrix through requestConfluence. The dev button on MEP-1 returned: FLAGGED: Introduces: sesame (source: Allergen Matrix, 10 rows read).
+- Granular scopes are enough: read:space:confluence and read:page:confluence.
+- The app must be installed on both Jira and Confluence (two forge install runs).
+- After a scope change: forge deploy --approve MAJOR_VERSION_RULE, then forge install --upgrade.
+
+Not verified:
+- Behaviour for a user without access to the KITCHEN space (the call is expected to run as the viewing user).
+- The judge install flow. The judge guide must list both product installs.
