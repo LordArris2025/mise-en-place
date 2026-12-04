@@ -3,7 +3,7 @@ modules:
     - key: mise-en-place-governance-panel
       resource: governance-panel-ui
       resolver:
-        function: messageLogger
+        function: panel-resolver
       render: native
       title: Mise en Place — Allergen & SOP Governance
       icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
@@ -48,6 +48,8 @@ modules:
       handler: index.messageLogger
     - key: check-swap-function
       handler: rovo-actions.checkIngredientSwap
+    - key: panel-resolver
+      handler: panel-resolver.handler
 resources:
   - key: governance-panel-ui
     path: src/frontend/index.jsx
@@ -57,6 +59,7 @@ permissions:
     - write:jira-work
     - read:space:confluence
     - read:page:confluence
+    - storage:app
 app:
   runtime:
     name: nodejs24.x

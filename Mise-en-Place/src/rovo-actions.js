@@ -2,7 +2,7 @@ import api, { assumeTrustedRoute } from '@forge/api';
 import { runSwapCheck } from './allergen/swapAction.js';
 
 // Paths come from constants and IDs returned by Confluence, so they are trusted.
-async function getJson(path) {
+export async function getJson(path) {
   const res = await api.asApp().requestConfluence(assumeTrustedRoute(path), {
     headers: { Accept: 'application/json' },
   });
