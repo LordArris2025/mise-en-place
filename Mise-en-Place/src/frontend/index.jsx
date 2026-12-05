@@ -13,6 +13,7 @@ const App = () => {
   const [form, setForm] = useState({ dish: '', oldIngredient: '', newIngredient: '' });
   const [check, setCheck] = useState(null);
   const [record, setRecord] = useState(null);
+  const [request, setRequest] = useState(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(null);
 
@@ -28,6 +29,13 @@ const App = () => {
       const r = await invoke('getDecision', { issueKey });
       if (!r.ok) throw new Error(r.error);
       setRecord(r);
+      const req = await invoke('getRequest', { issueKey });
+      setRequest(req);
+      if (req.ok) {
+        const filled = { dish: req.values.dish || '', oldIngredient: req.values.oldIngredient, newIngredient: req.values.newIngredient };
+        setForm(filled);
+        setCheck(await invoke('runCheck', filled));
+      }
     });
   }, [issueKey]);
 
@@ -51,6 +59,10 @@ const App = () => {
   return (
     <Stack space="space.200">
       <Heading size="small">Proposed change</Heading>
+      {request?.ok && (
+        <Text>{`Request from the form${request.values.outlet ? ` | Outlet: ${request.values.outlet}` : ''}${request.values.reason ? ` | Reason: ${request.values.reason}` : ''}`}</Text>
+      )}
+      {request && !request.ok && <Text>No Menu Change fields were found on this issue. Enter the ingredients by hand.</Text>}
       {field('dish', 'Dish')}
       {field('oldIngredient', 'Current ingredient')}
       {field('newIngredient', 'Proposed ingredient')}
