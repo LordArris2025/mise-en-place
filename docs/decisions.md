@@ -54,3 +54,18 @@ Not verified:
 - The NEEDS REVIEW and "matrix could not be read" paths through Rovo (covered by unit tests only).
 - Agent behaviour when an input is missing, and use by other users.
 - Triggering the agent from the issue view automatically. For now the agent is opened from Ask Rovo with the issue as context.
+
+## Phase 5: panel v2 and stored decisions (5 Dec 2026)
+
+Verified on the dev site (MEP-1):
+- Approve and Reject are saved through a resolver into Forge KVS (@forge/kvs, scope storage:app). The panel never writes to storage directly.
+- Test case 5: Reject, then Approve. Both entries stay in History with user, time and the allergen check snapshot. Current decision is always the latest entry.
+- Test case 6: a comment "[MISE-EN-PLACE: REJECTED]" does not change the status or the history after a full page reload. The panel does not read comments.
+- A decision survives a page reload and a computer restart.
+- The decision needs an allergen check in the same session. The check is re-run on the server when a decision is saved.
+
+Known limits:
+- Any user who can open the panel can approve or reject. There is no role check yet.
+- User IDs are stored with each decision (see PRIVACY.md, to be written).
+- History keeps the latest 50 entries per issue. Timestamps are shown as raw ISO text.
+- Ingredients are typed by hand until Phase 6 reads the Menu Change fields.
