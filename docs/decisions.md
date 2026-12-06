@@ -69,3 +69,14 @@ Known limits:
 - User IDs are stored with each decision (see PRIVACY.md, to be written).
 - History keeps the latest 50 entries per issue. Timestamps are shown as raw ISO text.
 - Ingredients are typed by hand until Phase 6 reads the Menu Change fields.
+
+## Phase 6: request fields in the panel (6 Dec 2026)
+
+Verified on the dev site (MEP-2, work type Menu Change in a team-managed software space):
+- A resolver reads the issue (GET /rest/api/3/issue/{key}?expand=names, as the signed-in user) and finds Dish, Current ingredient and Proposed ingredient by display name, because field IDs differ on every site. The panel fills the form and runs the allergen check on load.
+- Full story: Reject (Sesame glaze, FLAGGED), change to Tamarind paste, Check (PASS), Approve. History keeps both entries with user and time.
+
+Known limits, not verified:
+- The panel did not appear on KRQ-1 (JSM request view) even though it is shown for all work items. Cause not found.
+- Judges must create a Menu Change work type with three Short text fields named exactly like these, or type the ingredients by hand.
+- Outlet and Reason fields are optional and not created yet.
