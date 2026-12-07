@@ -7,6 +7,14 @@ modules:
       render: native
       title: Mise en Place — Allergen & SOP Governance
       icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+  jira:issueContext:
+    - key: mise-en-place-issue-context
+      resource: governance-panel-ui
+      resolver:
+        function: panel-resolver
+      render: native
+      title: Mise en Place
+      label: Mise en Place
   rovo:agent:
     - key: allergen-checker
       name: Mise en Place Allergen Checker
