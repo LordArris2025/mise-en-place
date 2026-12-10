@@ -95,3 +95,15 @@ Known limits, not fixed yet:
 - The panel prefills the form from the request after every reload, so it can show FLAGGED (Sesame glaze) next to an APPROVED decision that was made for Tamarind paste. The decision history does not store the dish and ingredient pair (limit L5). Planned for Phase 7: store the pair in the snapshot and show it in History.
 - Timestamps are still raw ISO text.
 - That removing a module needs no upgrade was observed on this one deploy only. It is not confirmed by Forge documentation.
+
+## Phase 7a and 7b: decision pair, readable times, minimum scopes (10 Dec 2026)
+
+Verified on the dev site:
+- Phase 7a (version 5.5.0): every new decision stores the dish, the current ingredient and the proposed ingredient that were checked. The panel shows "Decided for: <dish>: <current> to <proposed>" under Decision, and the same pair on each new History entry. Times are shown as "10 Dec 2026, 01:31 UTC". This removes the confusing case of a FLAGGED check (from the request form) shown next to an APPROVED decision made for another ingredient. Entries saved before 5.5.0 have no pair and show none. Tests: 36 pass (5 new). Forge accepted the relative import of the new format helper in the frontend bundle.
+- Phase 7b (version 6.0.0): the write:jira-work scope was removed. The code only reads from Jira (GET issue, as the signed-in user) and from Confluence. The unused messageLogger function and src/index.js were removed, and the package was renamed to mise-en-place. Scopes now: read:jira-work, read:space:confluence, read:page:confluence, storage:app.
+- A scope change always creates a new major version. The deploy needed forge deploy --approve MAJOR_VERSION_RULE, and the Jira and Confluence installations on the dev site were upgraded with forge install --upgrade. After the upgrade KRQ-1 still fills the form from the request fields and the check still returns FLAGGED with the Allergen Matrix source, using read scopes only. Older History entries are intact.
+- Commits: 6e2f8e6 (7a), 443607e (removes src/index.js only) and 760a948 (manifest and package.json for 7b).
+
+Known limits, not fixed yet:
+- Any user who can open the panel can approve or reject. There is no role check.
+- Whether the upgrade asks site admins for consent on other sites is not verified; it was only run on the dev site, as the site owner.
