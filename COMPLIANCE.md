@@ -5,7 +5,7 @@ Status words: VERIFIED = checked in code or on the site; PENDING = not done yet.
 
 | Rule (Official Rules) | Status | Evidence / next step |
 |---|---|---|
-| Forge app with a manifest and at least one module | VERIFIED | Mise-en-Place/manifest.yml (jira:issueContext, rovo:agent); version 5.4.0 deployed to development on 10 Dec 2026 |
+| Forge app with a manifest and at least one module | VERIFIED | Mise-en-Place/manifest.yml (jira:issueContext, rovo:agent); version 6.0.0 deployed to development on 10 Dec 2026; scopes: read:jira-work, read:space:confluence, read:page:confluence, storage:app (no write scopes) |
 | Integrates at least one Atlassian product | VERIFIED | Jira panel on a Jira issue (MEP-2) and on a JSM request (KRQ-1); it reads the Allergen Matrix page in Confluence and shows the source link; Rovo agent verified in Phase 4. Dev site only; production install is Phase 8 |
 | New, or rebuilt on Forge after 27 Oct 2026 | VERIFIED | Git history from commit c57ae0b |
 | No third-party APIs or paid LLM | PENDING | Rule set in AGENTS.md; re-check the code before submission |
