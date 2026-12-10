@@ -5,8 +5,8 @@ Status words: VERIFIED = checked in code or on the site; PENDING = not done yet.
 
 | Rule (Official Rules) | Status | Evidence / next step |
 |---|---|---|
-| Forge app with a manifest and at least one module | VERIFIED | Mise-en-Place/manifest.yml (jira:issuePanel) |
-| Integrates at least one Atlassian product | PENDING | Jira panel exists; Confluence, JSM and Rovo are being built (Phases 3 to 6) |
+| Forge app with a manifest and at least one module | VERIFIED | Mise-en-Place/manifest.yml (jira:issueContext, rovo:agent); version 5.4.0 deployed to development on 10 Dec 2026 |
+| Integrates at least one Atlassian product | VERIFIED | Jira panel on a Jira issue (MEP-2) and on a JSM request (KRQ-1); it reads the Allergen Matrix page in Confluence and shows the source link; Rovo agent verified in Phase 4. Dev site only; production install is Phase 8 |
 | New, or rebuilt on Forge after 27 Oct 2026 | VERIFIED | Git history from commit c57ae0b |
 | No third-party APIs or paid LLM | PENDING | Rule set in AGENTS.md; re-check the code before submission |
 | Installation link for judges | PENDING | Phase 8 (Start sharing your app); test with a second account |
@@ -16,6 +16,6 @@ Status words: VERIFIED = checked in code or on the site; PENDING = not done yet.
 | All materials in English | VERIFIED so far | UI text, code comments and docs |
 | Original work; AI-assistance disclosure | PENDING | Disclose the use of an AI assistant in the Devpost text |
 | Category and bonus selection | PENDING | Specialized Industries; Best Agents |
-| No halal certification or food-safety guarantee claimed | VERIFIED so far | Sample data and SOP notes say so; the panel must say so too (Phase 5) |
+| No halal certification or food-safety guarantee claimed | VERIFIED so far | Sample data and SOP notes say so; the panel shows the disclaimer with every result (seen on KRQ-1 and MEP-2, 10 Dec 2026). Re-check the Rovo answer, the video and the Devpost text before submission |
 | Eligibility (age of majority, country, no conflicts) | PENDING | Entrant to read Rules section 3 and confirm |
 | Devpost registration and submission | PENDING | Check the Join Hackathon status |
