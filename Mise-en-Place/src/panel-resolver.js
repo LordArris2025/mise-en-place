@@ -32,6 +32,7 @@ resolver.define('saveDecision', async ({ payload = {}, context }) => {
     decision: payload.decision,
     accountId: context.accountId,
     check,
+    request: { dish: payload.dish, oldIngredient: payload.oldIngredient, newIngredient: payload.newIngredient },
   });
 });
 

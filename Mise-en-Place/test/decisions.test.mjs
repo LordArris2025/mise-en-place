@@ -56,3 +56,22 @@ test('history is capped at 50 entries', async () => {
   for (let i = 0; i < 55; i++) await recordDecision(s, { ...base, decision: i % 2 ? 'APPROVED' : 'REJECTED' });
   assert.equal((await getRecord(s, 'MEP-1')).history.length, 50);
 });
+
+test('the snapshot stores the dish and ingredient pair, trimmed and capped', async () => {
+  const s = memory();
+  const withPair = { ...check, dish: ' Chicken Satay ', oldIngredient: 'Peanut satay sauce', newIngredient: 'x'.repeat(300) };
+  const r = await recordDecision(s, { ...base, check: withPair, decision: 'APPROVED' });
+  assert.equal(r.current.check.dish, 'Chicken Satay');
+  assert.equal(r.current.check.oldIngredient, 'Peanut satay sauce');
+  assert.equal(r.current.check.newIngredient.length, 200);
+});
+
+test('the request fills the pair when the check lacks it; bad values become empty text', async () => {
+  const s = memory();
+  const request = { dish: 'Chicken Satay', oldIngredient: 'Peanut satay sauce', newIngredient: 'Tamarind paste' };
+  const r = await recordDecision(s, { ...base, decision: 'APPROVED', request });
+  assert.equal(r.current.check.newIngredient, 'Tamarind paste');
+  const bad = await recordDecision(s, { ...base, check: { ...check, dish: 42, oldIngredient: null }, decision: 'REJECTED' });
+  assert.equal(bad.current.check.dish, '');
+  assert.equal(bad.current.check.oldIngredient, '');
+});

@@ -3,6 +3,7 @@ import ForgeReconciler, {
   Box, Button, Heading, Inline, Link, Lozenge, SectionMessage, Spinner, Stack, Text, Textfield, User, useProductContext,
 } from '@forge/react';
 import { invoke } from '@forge/bridge';
+import { describeChange, formatTime } from '../decisions/format.js';
 
 const CHECK_LOOK = { PASS: 'success', FLAGGED: 'removed', 'NEEDS REVIEW': 'moved' };
 const DECISION_LOOK = { APPROVED: 'success', REJECTED: 'removed' };
@@ -89,6 +90,7 @@ const App = () => {
         <Lozenge appearance={current ? DECISION_LOOK[current.decision] : 'default'} isBold>{current ? current.decision : 'NO DECISION YET'}</Lozenge>
         {current && <User accountId={current.accountId} />}
       </Inline>
+      {current && describeChange(current.check) && <Text>{`Decided for: ${describeChange(current.check)}`}</Text>}
       <Inline space="space.100">
         <Button appearance="primary" isDisabled={busy || !check || !issueKey} onClick={() => decide('APPROVED')}>Approve</Button>
         <Button appearance="danger" isDisabled={busy || !check || !issueKey} onClick={() => decide('REJECTED')}>Reject</Button>
@@ -102,8 +104,9 @@ const App = () => {
           <Inline space="space.100" alignBlock="center">
             <Lozenge appearance={DECISION_LOOK[h.decision]}>{h.decision}</Lozenge>
             <User accountId={h.accountId} />
-            <Text>{h.at}</Text>
+            <Text>{formatTime(h.at)}</Text>
           </Inline>
+          {describeChange(h.check) && <Text>{describeChange(h.check)}</Text>}
         </Box>
       ))}
     </Stack>
