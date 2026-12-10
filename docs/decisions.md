@@ -80,3 +80,18 @@ Known limits, not verified:
 - The panel did not appear on KRQ-1 (JSM request view) even though it is shown for all work items. Cause not found.
 - Judges must create a Menu Change work type with three Short text fields named exactly like these, or type the ingredients by hand.
 - Outlet and Reason fields are optional and not created yet.
+
+## Phase 6b and 6c: JSM request view and duplicate panel (7 and 10 Dec 2026)
+
+Verified on the dev site:
+- Phase 6b (7 Dec): the new jira:issueContext module shows the panel in the right column of KRQ-1 (the JSM request view), prefilled from the request and showing FLAGGED. This supersedes the Phase 6 limit that the panel did not appear on KRQ-1.
+- Phase 6c (10 Dec), on KRQ-1 itself: Reject (Sesame glaze, FLAGGED), change the proposed ingredient to Tamarind paste, Check (PASS), Approve. History shows both entries with user and time, newest first. After a full page reload the decision is still APPROVED and both entries are still there.
+- Duplicate panel: on MEP-2 the panel appeared twice (main column through jira:issuePanel, right column through jira:issueContext). The jira:issuePanel module was removed from manifest.yml (76 to 68 lines) and jira:issueContext was kept. Version 5.4.0 was deployed to development. npm test: 31 pass. forge lint: no issues. Forge did not ask for --approve or for forge install --upgrade on this deploy. After the deploy MEP-2 shows one panel in the right column and its old history (6 Dec and 5 Dec entries) is intact. Commit 95d00bb. No new scopes.
+
+Consequences:
+- The panel now appears only in the right column. The judge guide must say so and must not mention the "Show for all work items" option of the removed module.
+
+Known limits, not fixed yet:
+- The panel prefills the form from the request after every reload, so it can show FLAGGED (Sesame glaze) next to an APPROVED decision that was made for Tamarind paste. The decision history does not store the dish and ingredient pair (limit L5). Planned for Phase 7: store the pair in the snapshot and show it in History.
+- Timestamps are still raw ISO text.
+- That removing a module needs no upgrade was observed on this one deploy only. It is not confirmed by Forge documentation.
