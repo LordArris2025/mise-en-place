@@ -44,8 +44,6 @@ modules:
           required: true
           description: The replacement ingredient
   function:
-    - key: messageLogger
-      handler: index.messageLogger
     - key: check-swap-function
       handler: rovo-actions.checkIngredientSwap
     - key: panel-resolver
@@ -56,7 +54,6 @@ resources:
 permissions:
   scopes:
     - read:jira-work
-    - write:jira-work
     - read:space:confluence
     - read:page:confluence
     - storage:app
