@@ -1,12 +1,4 @@
 modules:
-  jira:issuePanel:
-    - key: mise-en-place-governance-panel
-      resource: governance-panel-ui
-      resolver:
-        function: panel-resolver
-      render: native
-      title: Mise en Place — Allergen & SOP Governance
-      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
   jira:issueContext:
     - key: mise-en-place-issue-context
       resource: governance-panel-ui
