@@ -4,7 +4,7 @@
   "description": "a sample forge app with rovo-agent module",
   "main": "index.js",
   "private": true,
-  "license": "MIT",
+  "license": "AGPL-3.0-only",
   "dependencies": {
     "@forge/api": "^8.5.0",
     "@forge/bridge": "^7.3.0",
