@@ -41,7 +41,7 @@ If a work item has the fields **Dish**, **Current ingredient** and **Proposed in
 
 ## 6. Optional: the Rovo agent
 
-Open Ask Rovo, choose **Mise en Place Allergen Checker** and ask: "Can we swap peanut satay sauce for sesame glaze in Chicken Satay?" The agent calls the same code as the panel and relays the result, the allergens, the source and the disclaimer. Status: verified on the developer's Rovo-enabled site in an earlier version. Not yet re-verified on the production version or on a clean site.
+Open Ask Rovo, choose **Mise en Place Allergen Checker** and ask: "Can we swap peanut satay sauce for sesame glaze in Chicken Satay?" The agent calls the same code as the panel and relays the result, the allergens, the source and the disclaimer. Status: verified on 13 Dec 2026 on the developer's Rovo-enabled site with the production version (2.0.0) installed and the development installation removed: the agent answered FLAGGED, new allergen sesame, a link to the Allergen Matrix and the disclaimer. Not tried on a clean site, because the free test site has no Rovo.
 
 ## Safety and privacy
 
