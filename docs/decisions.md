@@ -107,3 +107,24 @@ Verified on the dev site:
 Known limits, not fixed yet:
 - Any user who can open the panel can approve or reject. There is no role check.
 - Whether the upgrade asks site admins for consent on other sites is not verified; it was only run on the dev site, as the site owner.
+
+## Phase 8: production, distribution and clean-site test (10 to 13 Dec 2026)
+
+Verified:
+- Production 2.0.0 was deployed on 10 Dec 2026 (05:44 UTC) from commit 760a948. Later commits change documents only, so the production code is the code in this repository.
+- Distribution (Developer Console) is set to "Sharing with anyone", with Jira and Confluence ticked. Support is the repository Issues page, the privacy policy is PRIVACY.md on GitHub, and the form says the app does not store personal data (see the open point below). The install link is on that page. A new production deploy does not move the link: "Generate new link" must be pressed after any new production deploy.
+- Clean-site test on a second account (12 Dec 2026, free Jira and Confluence, no Rovo): installing through the distribution link worked (Jira failed once and succeeded on retry; Confluence worked); the permission screen listed exactly 4 permissions; the panel appeared on a normal work item; with no matrix the answer was NEEDS REVIEW ("space KITCHEN not found"), never PASS; after the space Kitchen and the page Allergen Matrix were created (table pasted from sample-data) the answer was FLAGGED for Sesame glaze with the source link. The free Confluence plan is enough. The space key lookup is not case-sensitive.
+- Production install on the developer's site (13 Dec 2026, one-atlas-gmgl, the site with Rovo): forge install for production, Jira and Confluence. On MEP-2 the panel showed FLAGGED (sesame) with the source link and the disclaimer. Reject was saved and was still there after a page reload (History entry 13 Dec 2026, 15:37 UTC). Production storage is separate from development, so it started with no history.
+- Rovo agent on production 2.0.0: after the development installation was removed from Jira and Confluence on that site (forge uninstall -e development, both products), Ask Rovo with "Mise en Place Allergen Checker (Confluence)" answered "Can we swap peanut satay sauce for sesame glaze in Chicken Satay?" with Status FLAGGED, new allergen sesame, the note "Introduces: sesame", a link to the Allergen Matrix and the disclaimer. Rovo shows "(Confluence)" after the agent name; the reason was not checked.
+- License: AGPL-3.0 (LICENSE file, package.json "AGPL-3.0-only"). Privacy policy: PRIVACY.md. The repository is public; its history was scanned for tokens and e-mail addresses and nothing was found.
+
+Decisions:
+- The development installation was removed from the developer's site so that only production remains. Reason: two panels (one tagged DEV) confused the check, and it proves that the Rovo agent runs on production. The development environment can be installed again with forge install -e development.
+- The repository stays public, because the Distribution form links to it.
+
+Not verified, do not claim:
+- The Menu Change field filling on a clean site (verified only on the developer's site).
+- The "ingredient not in matrix" and PASS (Tamarind paste) cases by hand on the clean site (unit tests cover them).
+- The Rovo agent on a clean site (no Rovo on the free test site).
+- Whether Atlassian accepts "stores personal data: No", because the account ID is stored (only a forum statement was found, not official documentation).
+- How a site admin sees a later upgrade; only fresh installs were tried on the clean site.
