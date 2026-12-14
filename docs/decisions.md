@@ -128,3 +128,17 @@ Not verified, do not claim:
 - The Rovo agent on a clean site (no Rovo on the free test site).
 - Whether Atlassian accepts "stores personal data: No", because the account ID is stored (only a forum statement was found, not official documentation).
 - How a site admin sees a later upgrade; only fresh installs were tried on the clean site.
+
+## Phase 8b: documents, logo and wording (14 Dec 2026)
+
+Verified:
+- App avatar and description were set in the Developer Console (Settings). After a reload the Settings page and the app menu showed the new avatar, and the description was shown with Save changes greyed out.
+- The system documentation PDF was rewritten (architecture, system flows, data model, technical details, tests). An overview deck (9 slides) and a project thumbnail (1500 x 1000) were made. The logo (teal tile, tray with three compartments and a check, a chef and a robot, both smiling) is in assets/.
+
+Decisions:
+- Wording about AI. Lead with the Rovo agent, then say that the verdict comes from tested code, so the agent cannot invent allergen data. Avoid "not AI": it can be read as "does not use Rovo". It is still true that no external or paid AI service is called, so that statement stays.
+- The PDF, the deck and the thumbnail do not name the contest; the footer says "Built on Atlassian Forge". Contest details stay in COMPLIANCE.md and the Devpost form.
+- The PDF lists only design limits. Verification gaps (the "Not verified" list above) stay in this file and in COMPLIANCE.md.
+
+Not verified:
+- Whether the avatar and description are shown on the install screen opened from the distribution link, or only in the app directory.

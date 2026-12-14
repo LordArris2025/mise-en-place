@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs><clipPath id="c"><rect width="512" height="512" rx="110" ry="110"/></clipPath></defs>
+  <rect width="512" height="512" rx="110" ry="110" fill="#0B5563"/>
+  <g clip-path="url(#c)"><g transform="translate(0,-14)">
+    <!-- chef (peeking over the tray) -->
+    <circle cx="176" cy="210" r="44" fill="#F2C9A0"/>
+    <circle cx="160" cy="203" r="5.5" fill="#1B2733"/><circle cx="192" cy="203" r="5.5" fill="#1B2733"/>
+    <path d="M158 220 Q176 238 194 220" fill="none" stroke="#1B2733" stroke-width="5.5" stroke-linecap="round"/>
+    <circle cx="146" cy="140" r="24" fill="#FFFFFF"/>
+    <circle cx="176" cy="122" r="30" fill="#FFFFFF"/>
+    <circle cx="206" cy="140" r="24" fill="#FFFFFF"/>
+    <rect x="140" y="138" width="72" height="34" rx="6" fill="#FFFFFF"/>
+    <rect x="140" y="164" width="72" height="11" fill="#CFE6EA"/>
+    <!-- robot (peeking over the tray) -->
+    <line x1="342" y1="182" x2="342" y2="162" stroke="#CFE6EA" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="342" cy="155" r="9" fill="#7FD1AE"/>
+    <rect x="300" y="182" width="84" height="76" rx="20" fill="#CFE6EA"/>
+    <circle cx="322" cy="208" r="9" fill="#0B5563"/><circle cx="362" cy="208" r="9" fill="#0B5563"/>
+    <path d="M326 226 Q342 242 358 226" fill="none" stroke="#0B5563" stroke-width="6" stroke-linecap="round"/>
+    <!-- tray (logo 1) -->
+    <rect x="72" y="250" width="368" height="206" rx="26" ry="26" fill="#FFFFFF"/>
+    <rect x="72" y="250" width="368" height="46" rx="26" ry="26" fill="#CFE6EA"/>
+    <rect x="72" y="272" width="368" height="24" fill="#CFE6EA"/>
+    <rect x="96" y="314" width="96" height="116" rx="14" ry="14" fill="#EAF3F5" stroke="#0B5563" stroke-width="6"/>
+    <rect x="208" y="314" width="96" height="116" rx="14" ry="14" fill="#EAF3F5" stroke="#0B5563" stroke-width="6"/>
+    <rect x="320" y="314" width="96" height="116" rx="14" ry="14" fill="#E3F4E8" stroke="#1F7A3D" stroke-width="6"/>
+    <circle cx="144" cy="392" r="22" fill="#0B5563"/>
+    <rect x="236" y="370" width="40" height="40" rx="9" fill="#0B5563"/>
+    <path d="M340 372 L360 398 L394 342" fill="none" stroke="#1F7A3D" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+  </g></g>
+</svg>

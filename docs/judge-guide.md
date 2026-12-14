@@ -45,7 +45,7 @@ Open Ask Rovo, choose **Mise en Place Allergen Checker** and ask: "Can we swap p
 
 ## Safety and privacy
 
-- The allergen decision is plain, tested code. The agent explains; it does not decide.
+- The Rovo agent answers swap questions and relays the verdict. The verdict itself is tested code (the same as in the panel), so the agent cannot invent allergen data.
 - No calls to services outside Atlassian. No paid or third-party AI.
 - Privacy policy: see `PRIVACY.md`.
 

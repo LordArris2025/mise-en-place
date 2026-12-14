@@ -18,6 +18,9 @@ Status words: VERIFIED = checked in code or on a site; PENDING = not done yet. N
 | Category and bonus selection | PENDING | Specialized Industries; Best Agents |
 | No halal certification or food-safety guarantee claimed | VERIFIED so far | Sample data and SOP notes say so. The panel and the Rovo answer both show the disclaimer ("not a food-safety guarantee or an official halal status"); the agent says the head chef makes the final decision (seen 13 Dec 2026 on production). Re-check the video and the Devpost text before submission |
 | Repository and license | VERIFIED | GitHub repository LordArris2025/mise-en-place is public; history was scanned for tokens and e-mail addresses and nothing was found. License: AGPL-3.0 (LICENSE file, package.json "AGPL-3.0-only"). Privacy policy: PRIVACY.md |
+| App avatar and description | VERIFIED | Set in the Developer Console on 14 Dec 2026; the Settings page and the app menu show them after a reload. Not checked: whether the install screen shows them |
+| Project material (logo, thumbnail, system documentation, overview deck) | VERIFIED | assets/ and docs/ in the repository. They do not name the contest; the footer says "Built on Atlassian Forge" |
+| Rovo and AI described accurately | VERIFIED so far | The agent is led with; the verdict is tested code; no external or paid AI is called (code checked 13 Dec 2026). Re-check the video script and the Devpost text |
 | Eligibility (age of majority, country, no conflicts) | PENDING | Entrant to read Rules section 3 and confirm |
 | Devpost registration and submission | PENDING | Check the Join Hackathon status |
 
