@@ -25,8 +25,11 @@ A kitchen with several outlets changes ingredients often: a supplier runs out, a
 
 | If you want to | Read |
 |---|---|
+| Get everything on one page | [JUDGES.md](JUDGES.md) |
 | Install and try it (about 10 minutes) | [docs/judge-guide.md](docs/judge-guide.md) and the files in [sample-data/](sample-data/) |
+| Use the panel and the agent | [docs/USER_GUIDE.md](docs/USER_GUIDE.md) |
 | Understand the design, flows and data | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) (PDF: [docs/MiseEnPlace_System_Documentation.pdf](docs/MiseEnPlace_System_Documentation.pdf)) |
+| See every interface and outgoing call | [docs/API.md](docs/API.md) |
 | See what was verified and what was not | [docs/decisions.md](docs/decisions.md) and [COMPLIANCE.md](COMPLIANCE.md) |
 | Check what is stored | [PRIVACY.md](PRIVACY.md) |
 | Check the licences | [THIRD_PARTY.md](THIRD_PARTY.md) and [LICENSE](LICENSE) |
@@ -52,7 +55,10 @@ The logic is in `Mise-en-Place/src/allergen/` and `src/decisions/`; the panel is
 
 ## Documents
 
+- `JUDGES.md`: one page for reviewers
 - `docs/README.md`: index of the documents
+- `docs/USER_GUIDE.md`: how to use the panel and the agent
+- `docs/API.md`: resolver functions, Rovo action, outgoing calls, storage
 - `docs/ARCHITECTURE.md`: architecture, system flows and technical details
 - `docs/MiseEnPlace_System_Documentation.pdf`: the same as a PDF
 - `docs/MiseEnPlace_Overview.pptx`: overview deck
