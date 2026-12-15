@@ -8,6 +8,10 @@ Built for Atlassian Codegeist 2026. Category: Apps for Specialized Industries. B
 
 All data is fictional. Results are not a food-safety guarantee and not an official halal status.
 
+## The problem
+
+A kitchen with several outlets changes ingredients often: a supplier runs out, a dish is localised, a sauce is replaced. The allergen facts live in one reference page, and the person who approves the change has to check them by hand, often from a chat message or a form. Mise en Place puts the check next to the request and records who approved what.
+
 ## How it works
 
 - **Rovo agent** (rovo:agent and one action): answers swap questions in Ask Rovo and replies with the result and its source. It calls the same code as the panel, so it cannot invent allergen data.
@@ -15,13 +19,25 @@ All data is fictional. Results are not a food-safety guarantee and not an offici
 - **Jira panel** (jira:issueContext): fills the form from the work item, runs the check, and stores Approve and Reject decisions in Forge storage with a History.
 - **Confluence:** the Allergen Matrix page is the single source of truth, and the result links back to it.
 
+![Components and data flow](docs/images/architecture.png)
+
+## Where to look
+
+| If you want to | Read |
+|---|---|
+| Install and try it (about 10 minutes) | [docs/judge-guide.md](docs/judge-guide.md) and the files in [sample-data/](sample-data/) |
+| Understand the design, flows and data | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) (PDF: [docs/MiseEnPlace_System_Documentation.pdf](docs/MiseEnPlace_System_Documentation.pdf)) |
+| See what was verified and what was not | [docs/decisions.md](docs/decisions.md) and [COMPLIANCE.md](COMPLIANCE.md) |
+| Check what is stored | [PRIVACY.md](PRIVACY.md) |
+| Check the licences | [THIRD_PARTY.md](THIRD_PARTY.md) and [LICENSE](LICENSE) |
+
 ## Permissions
 
 `read:jira-work`, `read:space:confluence`, `read:page:confluence`, `storage:app`. No write permissions, no external network calls, no external or paid AI service.
 
-## Try it
+## How it was built
 
-See `docs/judge-guide.md` (about 10 minutes) and the sample files in `sample-data/`.
+The code, the documents and the images were made with the help of an AI assistant (Claude, by Anthropic). The owner set the requirements, ran every command, and tested the app on two real Atlassian sites. The test results are in [docs/decisions.md](docs/decisions.md), including the items that were not tested.
 
 ## Develop
 
@@ -36,10 +52,13 @@ The logic is in `Mise-en-Place/src/allergen/` and `src/decisions/`; the panel is
 
 ## Documents
 
-- `docs/MiseEnPlace_System_Documentation.pdf`: architecture, system flows and technical details
+- `docs/README.md`: index of the documents
+- `docs/ARCHITECTURE.md`: architecture, system flows and technical details
+- `docs/MiseEnPlace_System_Documentation.pdf`: the same as a PDF
 - `docs/MiseEnPlace_Overview.pptx`: overview deck
 - `docs/decisions.md`: design decisions and verified findings
 - `COMPLIANCE.md`: contest rules mapped to evidence
 - `PRIVACY.md`: what is stored
+- `THIRD_PARTY.md`: libraries, icons and their licences
 - `LICENSE`: GNU Affero General Public License v3.0
 - `assets/`: logo and project thumbnail
