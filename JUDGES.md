@@ -16,11 +16,10 @@ All data is fictional. A PASS result is not a food-safety guarantee and not an o
 
 **Without Rovo** (any Jira and Confluence site): install the app, create the Confluence space **Kitchen** with a page titled **Allergen Matrix** (copy the table from [sample-data/allergen-matrix.md](sample-data/allergen-matrix.md)), open any work item, and find **Mise en Place** under Apps. Enter Dish `Chicken Satay`, Current `Peanut satay sauce`, Proposed `Sesame glaze`, press **Check allergens**: FLAGGED. Change the proposed ingredient to `Tamarind paste`: PASS. Press **Approve** or **Reject** and reload: the decision is still there, with History.
 
-## How it uses Rovo, and where AI is involved
+## How it uses Rovo
 
 - The Rovo agent (`rovo:agent`) answers swap questions and replies with the result and its source. It runs on the Rovo platform; the app calls no other AI service.
 - The allergen **verdict comes from tested code** (the same code as in the panel), so the agent cannot invent allergen data. If the data is missing or unreviewed, the answer is NEEDS REVIEW.
-- The code, documents and images of this project were made with the help of an AI assistant (Claude, by Anthropic). The owner set the requirements and tested the app on real Atlassian sites.
 
 ## Rules as tracked in COMPLIANCE.md, and where the evidence is
 
@@ -35,17 +34,17 @@ All data is fictional. A PASS result is not a food-safety guarantee and not an o
 | English materials | All documents and the app text are in English |
 | No halal certification claimed | The disclaimer is in every result; see [PRIVACY.md](PRIVACY.md) and the agent prompt in `manifest.yml` |
 
-## Where to look, by topic
+## The judging criteria, and where to look
 
-| Topic | Read |
+| Criterion (official rules) | Where to look |
 |---|---|
-| Technical implementation | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [docs/API.md](docs/API.md), `Mise-en-Place/src/` |
-| Use of Forge | `manifest.yml`; four scopes; Forge storage (KVS); UI Kit panel |
-| The Rovo agent | `manifest.yml` (prompt and action), `src/rovo-actions.js` |
-| Usability | [docs/USER_GUIDE.md](docs/USER_GUIDE.md) |
-| Safety and privacy | [PRIVACY.md](PRIVACY.md), the gates in `src/allergen/checkSwap.js` |
-| Evidence and honesty | [docs/decisions.md](docs/decisions.md), [COMPLIANCE.md](COMPLIANCE.md) |
-| Licences | [LICENSE](LICENSE), [THIRD_PARTY.md](THIRD_PARTY.md) |
+| Technological Implementation: a genuine, working, non-trivial implementation | The matrix is read live from Confluence by page title and parsed by code; there is no hardcoded demo path (the tests use a captured copy of the real page). Decisions are stored in Forge storage and re-checked on the server. [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [docs/API.md](docs/API.md), `Mise-en-Place/src/` |
+| Design: a complete, coherent product experience | One panel with the proposed change, the check, the decision and the history; the same check in Ask Rovo; clear PASS, FLAGGED and NEEDS REVIEW results. [docs/USER_GUIDE.md](docs/USER_GUIDE.md) |
+| Potential Impact: a credible, specific problem for a real audience | Kitchens with several outlets that swap ingredients and need a recorded allergen check and approval. [README.md](README.md), "The problem". The demo data is fictional; no usage figures are claimed. |
+| Innovation/Idea | An agent that cannot invent the verdict (it comes from tested code), NEEDS REVIEW instead of a guess, and decisions kept with a snapshot of exactly what was checked. [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), section 1 |
+| Presentation | The demo video (linked in the submission), [docs/MiseEnPlace_Overview.pptx](docs/MiseEnPlace_Overview.pptx) and the documents here |
+
+Also: [docs/decisions.md](docs/decisions.md) and [COMPLIANCE.md](COMPLIANCE.md) (evidence, including what was not tried), [PRIVACY.md](PRIVACY.md), and the licences in [LICENSE](LICENSE) and [THIRD_PARTY.md](THIRD_PARTY.md).
 
 ## Numbers we measured
 

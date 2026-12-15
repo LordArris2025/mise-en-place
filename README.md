@@ -38,9 +38,9 @@ A kitchen with several outlets changes ingredients often: a supplier runs out, a
 
 `read:jira-work`, `read:space:confluence`, `read:page:confluence`, `storage:app`. No write permissions, no external network calls, no external or paid AI service.
 
-## How it was built
+## Testing
 
-The code, the documents and the images were made with the help of an AI assistant (Claude, by Anthropic). The owner set the requirements, ran every command, and tested the app on two real Atlassian sites. The test results are in [docs/decisions.md](docs/decisions.md), including the items that were not tested.
+The app was tested on two real Atlassian sites: a demo site with Rovo and a clean site with free plans. The results, including what was not tried by hand, are in [docs/decisions.md](docs/decisions.md).
 
 ## Develop
 

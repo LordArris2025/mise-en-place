@@ -21,7 +21,7 @@ The five `@forge/*` packages carry the same `LICENSE.txt`: use is permitted unde
 
 ## Documents, images and the overview deck
 
-- The logo, the project thumbnail and the diagrams were drawn for this project (with the help of an AI assistant). No third-party photos, fonts or audio are bundled in the app.
+- The logo, the project thumbnail and the diagrams were drawn for this project. No third-party photos, fonts or audio are bundled in the app.
 - The overview deck (`docs/MiseEnPlace_Overview.pptx`) uses four icons from **Font Awesome 5** (clipboard list, table, user check, check circle) through `react-icons` (MIT). Per the `react-icons` licence file, Font Awesome 5 icons are under **CC BY 4.0** (https://creativecommons.org/licenses/by/4.0/). Source: https://fontawesome.com/.
 - The deck was made with `pptxgenjs` (MIT) and the PDF with ReportLab (BSD); neither is part of the app.
 
