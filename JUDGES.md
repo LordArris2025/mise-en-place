@@ -1,6 +1,6 @@
 # Mise en Place: one page for reviewers
 
-| | |
+| Item | Detail |
 |---|---|
 | Source code | This repository (public, AGPL-3.0). The Forge app is in `Mise-en-Place/`. |
 | Contest | Atlassian Codegeist 2026. Category: Apps for Specialized Industries. Bonus entered: Best Agents (Rovo). |
