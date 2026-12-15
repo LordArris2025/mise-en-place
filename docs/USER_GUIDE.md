@@ -50,7 +50,7 @@ A decision is stored in Forge storage. Reloading the page does not change it, an
 | **FLAGGED** | The proposed ingredient adds an allergen. The message names it. | Peanut satay sauce to Sesame glaze: "Introduces: sesame" |
 | **NEEDS REVIEW** | The data is not enough to decide: an ingredient is not in the matrix, the supplier status is not Verified, the allergens are not reviewed, or the matrix could not be read. A chef must decide. | An ingredient that is not in the matrix; New supplier chilli paste |
 
-PASS and FLAGGED were seen on the developer's site. NEEDS REVIEW for a missing ingredient and for an unverified supplier is covered by unit tests; the case with no matrix at all was seen on a clean site.
+PASS and FLAGGED were seen on the developer's site. NEEDS REVIEW for an ingredient that is not in the matrix was seen there too (Mango chutney, on production, 15 Dec 2026). An unverified supplier is covered by unit tests, and the case with no matrix at all was seen on a clean site.
 
 ## 5. The Rovo agent
 

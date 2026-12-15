@@ -142,3 +142,13 @@ Decisions:
 
 Not verified:
 - Whether the avatar and description are shown on the install screen opened from the distribution link, or only in the app directory.
+
+## Phase 8c: repository check and one more hand test (15 Dec 2026)
+
+Verified:
+- The repository is public and opens without signing in (seen in an Incognito window): About text, six topics, the AGPL-3.0 licence and the newest commit were shown.
+- From the build machine, every document, image, the PDF and the deck on the main branch were reachable (HTTP 200), and 62 relative links between the documents resolved. Folder links such as sample-data/ resolved on github.com.
+- NEEDS REVIEW for an ingredient that is not in the matrix, by hand, on production 2.0.0 on the developer's site (MEP-2): current Peanut satay sauce, proposed Mango chutney, Check allergens. The panel showed NEEDS REVIEW with "Ingredient not found, chef review required", the link "Source: Allergen Matrix" and the disclaimer. No decision was recorded for this check.
+
+Not verified:
+- The same case on the clean site (still covered by unit tests there).
