@@ -35,6 +35,7 @@ The five `@forge/*` packages carry the same `LICENSE.txt`: use is permitted unde
 - The logo, the project thumbnail and the diagrams were drawn for this project. No third-party photos, fonts or audio are bundled in the app.
 - The overview deck (`docs/MiseEnPlace_Overview.pptx`) uses four icons from **Font Awesome 5** (clipboard list, table, user check, check circle) through `react-icons` (MIT). Per the `react-icons` licence file, Font Awesome 5 icons are under **CC BY 4.0** (https://creativecommons.org/licenses/by/4.0/). Source: https://fontawesome.com/.
 - The deck was made with `pptxgenjs` (MIT) and the PDF with ReportLab (BSD); neither is part of the app.
+- The demo video uses a synthetic narration voice made with **Kokoro** (Apache-2.0) and was assembled with ffmpeg. The install QR code, the PDF cover and install pages and the deck cover and install slide were made with `qrcode` (BSD), ReportLab (BSD), `pypdf` (BSD-3-Clause) and `python-pptx` (MIT). These are tools, not part of the app.
 
 ## Atlassian marks
 

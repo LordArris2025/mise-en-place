@@ -166,3 +166,23 @@ Reason and checks:
 
 Not verified:
 - Whether Atlassian reads the Forge Terms clause as covering an app's own code. The change removes the question; nobody at Atlassian was asked.
+
+## Phase 9: submission (17 Dec 2026)
+
+Done:
+- The demo video was rebuilt as v5: a cover banner at the start, an end card with a QR code to install the app, and the account owner's display name blurred in the Jira panel (checked with OCR on 464 frames: no match left). The video is on YouTube (https://youtu.be/vB1LoYsDsKM); the entrant confirmed that it is public.
+- The installation link was turned into a QR code (the code was checked to decode to the exact link) and added to the PDF (install page) and the deck (install slide). The cover banner and the demo video link were added to the documents, the PDF and the deck.
+- A gallery of 11 screenshots and diagrams with captions was prepared for the Devpost form, taken from the video (names blurred, browser toolbar cropped out) and from the repository.
+- The Devpost form was filled and submitted by the entrant (entrant's statement). The texts, the testing instructions, the technology requirement, the Best Agents write-up and the AI tools used were prepared in English.
+- The licence was changed to MIT (Phase 8d).
+
+Rules for the judging period (5 Jan to 3 Feb 2027):
+- Do not press "Generate new link" and do not deploy a new production version: the link is in the form and in the QR codes.
+- Keep the distribution on "Sharing with anyone", the repository public and the video public.
+
+Not changed, by decision:
+- The work item key still comes from the panel (see the limits in JUDGES.md). Fixing it needs a production deploy and a new link, which would break the QR codes.
+
+Not verified:
+- The status page of the Devpost submission, and whether the organisers read the free-text answers.
+
