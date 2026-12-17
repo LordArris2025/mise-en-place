@@ -1,3 +1,5 @@
+<p align="center"><img src="../assets/MiseEnplace.jpeg" width="720" alt="Mise en Place banner: a head chef checks an ingredient swap on a tablet, next to Jira, Confluence and a Rovo assistant (illustration)"></p>
+
 # Mise en Place: user guide
 
 For the head chef, outlet staff and the person who sets the app up. All examples use the fictional sample data in [../sample-data/](../sample-data/). A PASS result is not a food-safety guarantee and not an official halal status. The head chef makes the final decision.

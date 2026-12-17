@@ -1,3 +1,5 @@
+<p align="center"><img src="../assets/MiseEnplace.jpeg" width="720" alt="Mise en Place banner: a head chef checks an ingredient swap on a tablet, next to Jira, Confluence and a Rovo assistant (illustration)"></p>
+
 # Mise en Place: interfaces
 
 The app has **no web endpoints, no web triggers and no webhooks**. It has three kinds of interface: the resolver functions the panel calls, one Rovo action, and the Atlassian REST calls and storage keys the app uses. This page lists all of them.

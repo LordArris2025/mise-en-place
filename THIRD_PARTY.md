@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/MiseEnplace.jpeg" width="720" alt="Mise en Place banner: a head chef checks an ingredient swap on a tablet, next to Jira, Confluence and a Rovo assistant (illustration)"></p>
+
 # Third-party notices
 
 The code of this project (everything under `Mise-en-Place/src/`, `Mise-en-Place/test/` and the documents) is licensed under **AGPL-3.0-only**; see `LICENSE`. That licence covers this project's own work. The packages below keep their own licences.

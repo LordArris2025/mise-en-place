@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/MiseEnplace.jpeg" width="720" alt="Mise en Place banner: a head chef checks an ingredient swap on a tablet, next to Jira, Confluence and a Rovo assistant (illustration)"></p>
+
 <p align="center"><img src="assets/logo.png" width="120" alt="Mise en Place logo"></p>
 
 # Mise en Place

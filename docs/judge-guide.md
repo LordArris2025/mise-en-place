@@ -1,3 +1,5 @@
+<p align="center"><img src="../assets/MiseEnplace.jpeg" width="720" alt="Mise en Place banner: a head chef checks an ingredient swap on a tablet, next to Jira, Confluence and a Rovo assistant (illustration)"></p>
+
 # Judge guide: Mise en Place
 
 Time needed: about 10 minutes. All data is fictional. A PASS result is not a food-safety guarantee and not an official halal status.

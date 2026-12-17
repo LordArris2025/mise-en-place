@@ -1,3 +1,5 @@
+<p align="center"><img src="../assets/MiseEnplace.jpeg" width="720" alt="Mise en Place banner: a head chef checks an ingredient swap on a tablet, next to Jira, Confluence and a Rovo assistant (illustration)"></p>
+
 # Mise en Place: architecture
 
 State of 14 December 2026. This document describes the code in this repository (last code change: commit 760a948; later commits are documents only) and what was tested on two Atlassian sites. A PDF version with the same diagrams is in [MiseEnPlace_System_Documentation.pdf](MiseEnPlace_System_Documentation.pdf). What was verified, and what was not, is listed phase by phase in [decisions.md](decisions.md).
