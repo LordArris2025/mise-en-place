@@ -4,6 +4,7 @@
 
 | Document | What it covers |
 |---|---|
+| [Demo video](https://youtu.be/vB1LoYsDsKM) | A short video of the panel and the Rovo agent working on a real site |
 | [../JUDGES.md](../JUDGES.md) | One page for reviewers: try it, rules and evidence, numbers, limits |
 | [judge-guide.md](judge-guide.md) | How to install the app and try it in about 10 minutes |
 | [USER_GUIDE.md](USER_GUIDE.md) | How to use the panel and the Rovo agent, how to write the matrix, troubleshooting |

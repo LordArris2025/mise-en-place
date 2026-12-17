@@ -4,6 +4,8 @@
 
 Time needed: about 10 minutes. All data is fictional. A PASS result is not a food-safety guarantee and not an official halal status.
 
+Want a quick look first? Watch the [demo video](https://youtu.be/vB1LoYsDsKM).
+
 ## What you need
 
 - An Atlassian Cloud site with **Jira and Confluence** and admin rights to install an app. The free plans are enough for the panel. The installation link is in the Devpost submission.

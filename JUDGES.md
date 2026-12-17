@@ -7,6 +7,7 @@
 | Source code | This repository (public, AGPL-3.0). The Forge app is in `Mise-en-Place/`. |
 | Contest | Atlassian Codegeist 2026. Category: Apps for Specialized Industries. Bonus entered: Best Agents (Rovo). |
 | Platform | Atlassian Forge: Jira, Jira Service Management, Confluence and Rovo. |
+| Demo video | [YouTube](https://youtu.be/vB1LoYsDsKM) |
 | Install link and steps | The link is in the submission text. The steps are in [docs/judge-guide.md](docs/judge-guide.md) (about 10 minutes). |
 | Documents | [docs/README.md](docs/README.md) is the index. |
 
@@ -44,7 +45,7 @@ All data is fictional. A PASS result is not a food-safety guarantee and not an o
 | Design: a complete, coherent product experience | One panel with the proposed change, the check, the decision and the history; the same check in Ask Rovo; clear PASS, FLAGGED and NEEDS REVIEW results. [docs/USER_GUIDE.md](docs/USER_GUIDE.md) |
 | Potential Impact: a credible, specific problem for a real audience | Kitchens with several outlets that swap ingredients and need a recorded allergen check and approval. [README.md](README.md), "The problem". The demo data is fictional; no usage figures are claimed. |
 | Innovation/Idea | An agent that cannot invent the verdict (it comes from tested code), NEEDS REVIEW instead of a guess, and decisions kept with a snapshot of exactly what was checked. [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), section 1 |
-| Presentation | The demo video (linked in the submission), [docs/MiseEnPlace_Overview.pptx](docs/MiseEnPlace_Overview.pptx) and the documents here |
+| Presentation | The [demo video](https://youtu.be/vB1LoYsDsKM), [docs/MiseEnPlace_Overview.pptx](docs/MiseEnPlace_Overview.pptx) and the documents here |
 
 Also: [docs/decisions.md](docs/decisions.md) and [COMPLIANCE.md](COMPLIANCE.md) (evidence, including what was not tried), [PRIVACY.md](PRIVACY.md), and the licences in [LICENSE](LICENSE) and [THIRD_PARTY.md](THIRD_PARTY.md).
 

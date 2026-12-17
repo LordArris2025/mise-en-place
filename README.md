@@ -27,6 +27,7 @@ A kitchen with several outlets changes ingredients often: a supplier runs out, a
 
 | If you want to | Read |
 |---|---|
+| Watch the demo video | [YouTube](https://youtu.be/vB1LoYsDsKM) |
 | Get everything on one page | [JUDGES.md](JUDGES.md) |
 | Install and try it (about 10 minutes) | [docs/judge-guide.md](docs/judge-guide.md) and the files in [sample-data/](sample-data/) |
 | Use the panel and the agent | [docs/USER_GUIDE.md](docs/USER_GUIDE.md) |
