@@ -217,6 +217,7 @@ forge install -e production       first install: asks for the site, then the pro
 ## 9. Design limits of this version
 
 - Any user who can open the panel can approve or reject; there is no role check yet.
+- The work item key is sent by the panel in the request payload, and the resolver does not compare it with the work item in the Forge context. The user id does come from the context. Whether this can be used to reach the history of another work item was not tested.
 - The Confluence matrix is read as the app, not as the user.
 - Names are matched exactly. A typo gives NEEDS REVIEW, which is safe, rather than a guess.
 - The parser reads the first table and fixed column names. The space key KITCHEN and the page title "Allergen Matrix" are constants.

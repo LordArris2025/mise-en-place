@@ -62,6 +62,7 @@ Speed was not benchmarked, so no timing figures are claimed.
 ## Honest limits
 
 - No role check: any user who can open the panel can approve or reject.
+- The panel sends the work item key to the server, and the server does not compare it with the work item the panel is open on. The user id is taken from the Forge context. Whether this can be used to reach the history of another work item was not tested.
 - The matrix is read as the app, not as the user (fine for fictional data).
 - Names are matched exactly; a typo gives NEEDS REVIEW rather than a guess.
 - The space key `KITCHEN` and the page title `Allergen Matrix` are fixed.

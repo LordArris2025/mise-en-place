@@ -52,5 +52,6 @@ Open Ask Rovo, choose **Mise en Place Allergen Checker** and ask: "Can we swap p
 ## Known limits
 
 - Any user who can open the panel can approve or reject. There is no role check.
+- The panel sends the work item key to the server, and the server does not compare it with the work item the panel is open on. Whether this can be used to reach another work item's history was not tested.
 - The agent is opened from Ask Rovo. It is not triggered automatically from the work item.
 - The Allergen Matrix page must be in the space Kitchen with the title Allergen Matrix.
