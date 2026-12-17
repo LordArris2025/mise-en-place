@@ -2,7 +2,16 @@
 
 # Third-party notices
 
-The code of this project (everything under `Mise-en-Place/src/`, `Mise-en-Place/test/` and the documents) is licensed under **AGPL-3.0-only**; see `LICENSE`. That licence covers this project's own work. The packages below keep their own licences.
+The code of this project (everything under `Mise-en-Place/src/`, `Mise-en-Place/test/` and the documents) is licensed under the **MIT licence**; see `LICENSE`. That licence covers this project's own work. The packages below keep their own licences.
+
+## Atlassian terms
+
+This is a Forge app, so it is built and run under two Atlassian agreements:
+
+- the [Atlassian Developer Terms](https://developer.atlassian.com/platform/marketplace/atlassian-developer-terms/), which also cover the use of Atlassian marks; and
+- the [Forge Terms](https://developer.atlassian.com/platform/forge/developer-terms/). They say that a Forge app must not include code under the GPL, Affero or other copyleft licences. This project's code is MIT, and none of the 415 packages in `package-lock.json` has a copyleft licence (checked on 17 Dec 2026).
+
+Until 11 Dec 2026 the repository had no licence file, and from 11 Dec to 17 Dec it declared AGPL-3.0. It was changed to MIT to follow the Forge Terms. The production version 2.0.0 was built from a `package.json` that already said MIT.
 
 ## Runtime packages (the Forge app)
 

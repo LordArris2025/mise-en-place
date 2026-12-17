@@ -4,7 +4,7 @@
 
 | Item | Detail |
 |---|---|
-| Source code | This repository (public, AGPL-3.0). The Forge app is in `Mise-en-Place/`. |
+| Source code | This repository (public, MIT licence). The Forge app is in `Mise-en-Place/`. Atlassian terms: see [THIRD_PARTY.md](THIRD_PARTY.md). |
 | Contest | Atlassian Codegeist 2026. Category: Apps for Specialized Industries. Bonus entered: Best Agents (Rovo). |
 | Platform | Atlassian Forge: Jira, Jira Service Management, Confluence and Rovo. |
 | Demo video | [YouTube](https://youtu.be/vB1LoYsDsKM) |

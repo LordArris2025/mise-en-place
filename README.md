@@ -69,5 +69,5 @@ The logic is in `Mise-en-Place/src/allergen/` and `src/decisions/`; the panel is
 - `COMPLIANCE.md`: contest rules mapped to evidence
 - `PRIVACY.md`: what is stored
 - `THIRD_PARTY.md`: libraries, icons and their licences
-- `LICENSE`: GNU Affero General Public License v3.0
+- `LICENSE`: MIT licence (this project's code). The Atlassian Forge packages stay under the Atlassian Developer Terms and the Forge Terms; see `THIRD_PARTY.md`
 - `assets/`: logo and project thumbnail

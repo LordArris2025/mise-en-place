@@ -154,3 +154,15 @@ Verified:
 
 Not verified:
 - The same case on the clean site (still covered by unit tests there).
+
+## Phase 8d: licence changed from AGPL-3.0 to MIT (17 Dec 2026)
+
+Reason and checks:
+- The Forge Terms (https://developer.atlassian.com/platform/forge/developer-terms/, section Submission) say a developer will not include code licensed under any version of the GPL, Affero or other copyleft licence in a Forge app. The code of this app was licensed under AGPL-3.0 from 11 Dec 2026. The clause may be aimed at third-party code, but its wording does not say so, so the licence was changed.
+- The contest rules do not require any licence. The Atlassian Developer Terms condition on use (no action that subjects the Atlassian Platform to open source terms) is not affected by either licence.
+- The 415 packages in package-lock.json have no copyleft licence (Apache-2.0, MIT, BSD, ISC, BlueOak, Python-2.0, 0BSD and the Atlassian packages under their own terms).
+- The production version 2.0.0 was built from a package.json that said MIT, so the deployed code was never labelled AGPL. No redeploy is needed: src/ and manifest.yml did not change, and the installation link stays valid.
+- Changed: LICENSE (MIT, copyright holder is the GitHub account name), package.json, the licence lines in README, JUDGES, COMPLIANCE and THIRD_PARTY (new section "Atlassian terms"), the PDF (page 2 and the install page) and the deck (install slide and the closing notes). Earlier entries in this log keep the AGPL wording because they describe what was true then.
+
+Not verified:
+- Whether Atlassian reads the Forge Terms clause as covering an app's own code. The change removes the question; nobody at Atlassian was asked.
